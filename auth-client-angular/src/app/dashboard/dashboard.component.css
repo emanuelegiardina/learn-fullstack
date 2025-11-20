@@ -1,0 +1,32 @@
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 200px;
+}
+
+.sidebar a {
+  padding: 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  background: #eee;
+  color: #333;
+}
+
+.sidebar a.active {
+  background: #4caf50;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 8px;
+}

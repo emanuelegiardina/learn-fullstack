@@ -1,0 +1,60 @@
+    <!-- Mostro questo solo dopo login 
+    <div *ngIf="username" class="welcome-box">
+      <h3>Benvenuto, {{ username }} 🎉</h3>
+    </div>
+  </div>
+
+   Componente Login 
+  <app-login (loginOk)="onLoginSuccess($event)"></app-login>
+-->
+<div class="home-container">
+
+  <header class="hero">
+    <h1>Benvenuto nella mia App!</h1>
+    <p>Un esempio di home page moderna in Angular</p>
+  </header>
+  <h1>Benvenuto nella Home!</h1>
+
+<!-- 🔥 SE NON LOGGATO -->
+<div *ngIf="!auth.isLogged()">
+  <p>Accedi per vedere contenuti extra e la dashboard personale.</p>
+  <a routerLink="/login" class="btn">Vai al Login</a>
+</div>
+
+<!-- 🔥 SE LOGGATO -->
+<div *ngIf="auth.isLogged()" class="welcome-box">
+  <h2>Ciao {{ auth.getUsername() }} 👋</h2>
+  <p>Hai accesso alla dashboard personale.</p>
+
+  <a routerLink="/dashboard" class="btn btn-green">Vai alla Dashboard</a>
+</div>
+
+<hr />
+
+  <section class="articles">
+    <h2>Articoli recenti</h2>
+
+    <div class="article" *ngFor="let art of articles">
+      <h3>{{ art.title }}</h3>
+      <p>{{ art.preview }}</p>
+      <button>Leggi di più</button>
+    </div>
+  </section>
+
+  <section class="blog">
+    <h2>Blog & News</h2>
+
+    <ul>
+      <li *ngFor="let news of newsList">
+        📰 {{ news }}
+      </li>
+    </ul>
+  </section>
+
+  <section class="extras">
+    <h2>Contenuti gratuiti</h2>
+    <p>👉 Tutorial, esempi di codice, consigli di sviluppo</p>
+  </section>
+
+</div>
+

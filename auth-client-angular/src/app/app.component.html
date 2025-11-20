@@ -1,0 +1,24 @@
+<!--carica  navbar come punto di inizio del sito web  -->
+<nav class="navbar">
+  <div class="logo">MyApp</div>
+
+  <ul class="nav-links">
+
+    <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+
+    <li *ngIf="!auth.isLogged()"><a routerLink="/login">Login</a></li>
+    
+    <li *ngIf="!auth.isLogged()"><a routerLink="/register">Registrati</a></li>
+
+    <li *ngIf="auth.isLogged()"><a routerLink="/dashboard">Dashboard</a></li>
+
+    <li *ngIf="auth.isLogged()" (click)="logout()">
+      <a href="#">Logout</a>
+    </li>
+
+  </ul>
+</nav>
+
+<!-- Qui caricano tutte le pagine -->
+<router-outlet></router-outlet>
+

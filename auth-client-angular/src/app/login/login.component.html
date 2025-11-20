@@ -1,0 +1,17 @@
+<div class="login-box">
+
+  <h3>Accedi</h3>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <label>Username:</label>
+    <input type="text" formControlName="username">
+
+    <label>Password:</label>
+    <input type="password" formControlName="password">
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+
+  <p class="message">{{ message }}</p>
+</div>

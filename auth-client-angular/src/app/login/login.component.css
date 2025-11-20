@@ -1,0 +1,24 @@
+.login-box {
+  width: 250px;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.message {
+  margin-top: 10px;
+  color: #007700;
+}

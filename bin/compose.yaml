@@ -1,0 +1,52 @@
+version: "3.9"
+services:
+  mysql:
+    image: 'mysql:latest'
+    container_name: mysqlTestdocker
+    environment:
+      - 'MYSQL_DATABASE=mydatabase'
+      - 'MYSQL_PASSWORD=secret'
+      - 'MYSQL_ROOT_PASSWORD=verysecret'
+      - 'MYSQL_USER=myuser'
+    ports:
+      - '3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadminTestdocker
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: verysecret
+    ports:
+      - "8081:80"
+    depends_on:
+      - mysql   
+  
+  auth-service:
+  
+    build: ./auth-service
+    container_name: auth-service
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/mydatabase
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: secret
+    depends_on:
+      - mysql
+    
+  auth-client:
+    build: ./auth-client
+    container_name: auth-client
+    ports:
+      - "4200:80"
+    depends_on:
+      - auth-service
+
+volumes:
+  mysql_data:
